@@ -75,7 +75,7 @@ export const CORE_PRESETS: PresetConfig[] = [
     h1: 'Local print bleed, spine, and 300 DPI PDF preflight',
     subtitle:
       'Inspect KDP covers, IngramSpark wraps, and flat print PDFs directly in your browser. Detect missing bleed, white edges, and low-DPI images, then mirror-extend or inject PDF boxes with zero uploads.',
-    title: 'BleedBench — Local Print Bleed, KDP Spine & 300 DPI PDF Preflight',
+    title: 'BleedBench | Local Print Bleed, KDP Spine & 300 DPI PDF Preflight',
     description:
       'Free browser-based prepress workbench for Amazon KDP, IngramSpark, and commercial print. Check bleed, spine width, real CTM image DPI, and fix missing bleed locally.',
     mode: 'book-cover',
@@ -101,7 +101,7 @@ export const CORE_PRESETS: PresetConfig[] = [
     h1: 'Amazon KDP cover & spine size calculator',
     subtitle:
       'Calculate exact KDP paperback and hardcover full-wrap dimensions by trim size, page count, and paper stock, then verify your PDF cover or download a blank guide template.',
-    title: 'KDP Cover Calculator & Spine Width Generator — BleedBench',
+    title: 'KDP Cover Calculator & Spine Width Generator | BleedBench',
     description:
       'Calculate exact Amazon KDP paperback and hardcover cover dimensions, spine width, barcode zone, and download 300 DPI PNG or vector PDF guide templates.',
     mode: 'book-cover',
@@ -127,7 +127,7 @@ export const CORE_PRESETS: PresetConfig[] = [
     h1: 'PDF effective print DPI checker (300 DPI radar)',
     subtitle:
       'Measure the true print resolution of every raster image embedded inside a PDF using its CTM placement matrix. Highlight any image under 300 DPI directly on the page.',
-    title: 'PDF DPI Checker — Real CTM Effective Image Resolution Radar | BleedBench',
+    title: 'PDF DPI Checker · Real CTM Effective Image Resolution Radar | BleedBench',
     description:
       'Check the true print DPI of every image inside a PDF locally in your browser. Uses PDF transformation matrix tracking to catch upscaled low-res graphics under 300 DPI.',
     mode: 'flat-print',
@@ -153,7 +153,7 @@ export const CORE_PRESETS: PresetConfig[] = [
     h1: 'Fix Canva PDF missing bleed for Amazon KDP',
     subtitle:
       'Did KDP reject your Canva cover for missing 0.125 in bleed or white edges? Drop your PDF here to mirror-extend all four outer margins and write exact TrimBox and BleedBox metadata.',
-    title: 'Fix Canva PDF Missing Bleed for KDP — Local Mirror-Extend Tool | BleedBench',
+    title: 'Fix Canva PDF Missing Bleed for KDP · Local Mirror-Extend Tool | BleedBench',
     description:
       'Fix Amazon KDP bleed rejections on Canva and Word PDFs in one click. Mirror-extend outer artwork by 0.125 in and write exact PDF TrimBox and BleedBox locally.',
     mode: 'book-cover',
@@ -179,7 +179,7 @@ export const CORE_PRESETS: PresetConfig[] = [
     h1: 'Lossless PDF TrimBox and BleedBox metadata fixer',
     subtitle:
       'When your PDF already has the right outer dimensions but your printer flags missing TrimBox or BleedBox definitions, inject exact PDF boxes without rasterizing vector fonts or paths.',
-    title: 'PDF TrimBox & BleedBox Fixer — Vector-Lossless Local Tool | BleedBench',
+    title: 'PDF TrimBox & BleedBox Fixer · Vector-Lossless Local Tool | BleedBench',
     description:
       'Inspect and losslessly inject PDF TrimBox and BleedBox metadata in your browser. Keeps vector text, curves, and embedded images untouched.',
     mode: 'flat-print',
@@ -205,7 +205,7 @@ export const CORE_PRESETS: PresetConfig[] = [
     h1: 'Sticker and die-cut bleed & 300 DPI checker',
     subtitle:
       'Check Etsy, Printify, and Sticker Mule artwork for 0.125 in bleed, safe cut margins, white edge slivers, and true 300 DPI print sharpness directly in your browser.',
-    title: 'Sticker Bleed & 300 DPI Checker — Printify & Etsy Prepress | BleedBench',
+    title: 'Sticker Bleed & 300 DPI Checker · Printify & Etsy Prepress | BleedBench',
     description:
       'Verify sticker and die-cut artwork for 0.125 in bleed, safe margin clearance, and 300 DPI resolution locally in your browser.',
     mode: 'flat-print',
@@ -262,7 +262,7 @@ export const KDP_PRESETS: PresetConfig[] = KDP_SEEDS.map((s) => {
     shortLabel: `KDP ${s.label}`,
     h1: `KDP ${s.label} cover bleed & spine checker`,
     subtitle: `Preset for Amazon KDP ${s.label}. Adjust page count and paper stock, inspect your PDF cover for ${isHc ? '0.591 in wrap' : '0.125 in bleed'} and 300 DPI images, or export a blank guide template.`,
-    title: `KDP ${s.label} Cover Size, Bleed & Spine Checker — BleedBench`,
+    title: `KDP ${s.label} Cover Size, Bleed & Spine Checker | BleedBench`,
     description: `Check Amazon KDP ${s.label} cover bleed, exact spine width, barcode zone, and 300 DPI image resolution locally in your browser.`,
     mode: 'book-cover',
     binding: s.binding,
@@ -290,7 +290,7 @@ export const INGRAMSPARK_PRESETS: PresetConfig[] = [
     h1: 'IngramSpark 6 × 9 in paperback cover bleed checker',
     subtitle:
       'Verify IngramSpark 6 × 9 in paperback covers for 0.125 in outer bleed, spine width, barcode clearance, PDF TrimBox/BleedBox metadata, and 300 DPI raster resolution.',
-    title: 'IngramSpark 6 × 9 Paperback Cover Bleed & DPI Checker — BleedBench',
+    title: 'IngramSpark 6 × 9 Paperback Cover Bleed & DPI Checker | BleedBench',
     description:
       'Local prepress checker for IngramSpark 6 × 9 in paperback covers. Check bleed, spine width, explicit PDF boxes, and 300 DPI image resolution.',
     mode: 'book-cover',
@@ -315,7 +315,7 @@ export const INGRAMSPARK_PRESETS: PresetConfig[] = [
     h1: 'IngramSpark 6 × 9 in hardcover casewrap bleed checker',
     subtitle:
       'Check IngramSpark 6 × 9 in Case Laminate wraps with 0.625 in wrap margin, 0.25 in hinge channels, spine clearance, and 300 DPI image radar locally in your browser.',
-    title: 'IngramSpark 6 × 9 Hardcover Casewrap Bleed Checker — BleedBench',
+    title: 'IngramSpark 6 × 9 Hardcover Casewrap Bleed Checker | BleedBench',
     description:
       'Verify IngramSpark 6 × 9 in hardcover casewrap dimensions, 0.625 in wrap bleed, hinge channels, and 300 DPI image resolution locally.',
     mode: 'book-cover',
@@ -488,7 +488,7 @@ export const PRINT_PRESETS: PresetConfig[] = FLAT_SEEDS.map((s) => ({
   shortLabel: s.label,
   h1: `${s.label} bleed & 300 DPI preflight`,
   subtitle: `Inspect ${s.label} print PDFs or images for ${s.bleedLabel} outer bleed, safe margins, white edge slivers, and 300 DPI image sharpness locally in your browser.`,
-  title: `${s.label} Bleed Size & 300 DPI PDF Checker — BleedBench`,
+  title: `${s.label} Bleed Size & 300 DPI PDF Checker | BleedBench`,
   description: `Check ${s.label} bleed margins, TrimBox/BleedBox metadata, and 300 DPI print resolution locally in your browser.`,
   mode: 'flat-print',
   binding: 'flat',

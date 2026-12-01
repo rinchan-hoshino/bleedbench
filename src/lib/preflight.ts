@@ -102,9 +102,9 @@ export interface PreflightReport {
   overallStatus: CheckStatus;
 }
 
-export const SIZE_TOLERANCE_IN = 0.015;
-export const MIN_PRINT_DPI = 300;
-export const CRITICAL_PRINT_DPI = 150;
+const SIZE_TOLERANCE_IN = 0.015;
+const MIN_PRINT_DPI = 300;
+const CRITICAL_PRINT_DPI = 150;
 
 /**
  * Inspect PDF page geometry and explicit PDF boxes (MediaBox, CropBox, BleedBox, TrimBox)
@@ -416,7 +416,7 @@ export async function inspectPdfPageDpi(
   return summarizeDpiFindings(findings);
 }
 
-export function summarizeDpiFindings(findings: ImageDpiFinding[]): DpiCheckResult {
+function summarizeDpiFindings(findings: ImageDpiFinding[]): DpiCheckResult {
   if (findings.length === 0) {
     return {
       status: 'pass',

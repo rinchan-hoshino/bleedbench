@@ -89,7 +89,7 @@ export async function buildMirrorExtendedPdfFromPng(
   });
   applyLayoutBoxesToPdfPage(page, layout);
   doc.setTitle(`BleedBench Mirror-Extended (${layout.totalWidthIn.toFixed(3)}x${layout.totalHeightIn.toFixed(3)} in)`);
-  doc.setCreator('BleedBench — Ration Workshop');
+  doc.setCreator('BleedBench · Ration Workshop');
   return doc.save();
 }
 
@@ -274,7 +274,7 @@ export async function generateBlankTemplatePdf(
 
   applyLayoutBoxesToPdfPage(page, layout);
   doc.setTitle(`BleedBench Template (${formatPair(layout.totalWidthIn, layout.totalHeightIn, unit)})`);
-  doc.setCreator('BleedBench — Ration Workshop');
+  doc.setCreator('BleedBench · Ration Workshop');
   return doc.save();
 }
 

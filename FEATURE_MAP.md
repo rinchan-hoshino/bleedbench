@@ -1,4 +1,4 @@
-# BleedBench — Feature Map
+# BleedBench · Feature Map
 
 BleedBench is a 100% browser-local print prepress workbench by Ration Workshop (`rinchan-hoshino`). Every geometry check, CTM DPI calculation, white-sliver edge scan, and PDF repair executes locally inside the browser with zero server uploads.
 

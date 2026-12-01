@@ -8,7 +8,7 @@ import { PT_PER_IN, type RectIn } from './specs';
  */
 export type Matrix2D = [number, number, number, number, number, number];
 
-export const IDENTITY_MATRIX: Matrix2D = [1, 0, 0, 1, 0, 0];
+const IDENTITY_MATRIX: Matrix2D = [1, 0, 0, 1, 0, 0];
 
 /**
  * Right-multiply two PDF CTM matrices: result = m1 * m2.
@@ -27,7 +27,7 @@ export function multiplyMatrix(m1: Matrix2D, m2: Matrix2D): Matrix2D {
   ];
 }
 
-export function applyMatrix(m: Matrix2D, x: number, y: number): [number, number] {
+function applyMatrix(m: Matrix2D, x: number, y: number): [number, number] {
   return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 }
 

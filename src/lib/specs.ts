@@ -69,10 +69,10 @@ export interface ComputedLayout {
 }
 
 export const PT_PER_IN = 72;
-export const MM_PER_IN = 25.4;
+const MM_PER_IN = 25.4;
 
 /** Official Amazon KDP paper caliper (inches per page). */
-export const KDP_PAPER_THICKNESS_IN: Record<PaperStock, number> = {
+const KDP_PAPER_THICKNESS_IN: Record<PaperStock, number> = {
   white: 0.002252,
   cream: 0.0025,
   'standard-color': 0.002252,
