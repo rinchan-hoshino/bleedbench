@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import { CORE_PRESETS, SITE_ORIGIN, withBase } from '../data/presets';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, canonicalPath, jsonLd = [] } = Astro.props;
+const fullPath = withBase(canonicalPath);
+const canonicalUrl = `${SITE_ORIGIN}${fullPath}`;
+const currentPath = Astro.url.pathname;
+const homeHref = withBase('/');
+const faviconHref = withBase('/favicon.svg');
+const sitemapHref = withBase('/sitemap.xml');
+const ogImageUrl = `${SITE_ORIGIN}${withBase('/og-card.png')}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="dwKny7ncA91Oqz_QOBBCIvQhBTfeATMObNBpGcoyJjE" />
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DDKV825X66"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DDKV825X66');
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BleedBench" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BleedBench — Local Print Bleed, KDP Spine & 300 DPI PDF Preflight" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#F6F7F8" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={homeHref} class="brand-wordmark" aria-label="BleedBench home">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" stroke="#D92D20" stroke-width="1.75" />
+            <rect x="5" y="5" width="14" height="14" stroke="#0891B2" stroke-width="1.5" />
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="2 2" />
+          </svg>
+          <span>BleedBench</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary prepress tools">
+          {CORE_PRESETS.map((item) => {
+            const href = withBase(item.route);
+            return (
+              <a
+                href={href}
+                class="nav-link"
+                aria-current={currentPath === href ? 'page' : undefined}
+              >
+                {item.navLabel || item.shortLabel}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="mobile-nav-wrap">
+          <select class="mobile-nav-select" id="mobileNavSelect" aria-label="Switch prepress tool">
+            {CORE_PRESETS.map((item) => {
+              const href = withBase(item.route);
+              return (
+                <option value={href} selected={currentPath === href}>
+                  {item.navLabel || item.shortLabel}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>BleedBench by <a href="https://rinchan-hoshino.github.io/">Ration Workshop</a> &middot; 100% client-side, zero uploads</span>
+        <div class="footer-links">
+          <a href={withBase('/kdp-cover-calculator/')}>KDP Calculator</a>
+          <a href={withBase('/pdf-dpi-checker/')}>PDF DPI Checker</a>
+          <a href={withBase('/canva-kdp-bleed-fix/')}>Canva Bleed Fix</a>
+          <a href={sitemapHref}>Sitemap</a>
+          <a href="https://github.com/rinchan-hoshino/bleedbench">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const navSel = document.getElementById('mobileNavSelect');
+      if (navSel) {
+        navSel.addEventListener('change', (e) => {
+          const target = e.target;
+          if (target && target.value) window.location.href = target.value;
+        });
+      }
+    </script>
+  </body>
+</html>

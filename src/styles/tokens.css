@@ -1,0 +1,45 @@
+:root {
+  /* D50 Prepress Lightbox Palette */
+  --bg-page: #F6F7F8;
+  --bg-surface: #FFFFFF;
+  --bg-stage: #EAECEF;
+  --bg-muted: #F0F2F5;
+  --border-line: #D5DAE0;
+  --border-strong: #B8C0CC;
+
+  --text-primary: #14181F;
+  --text-secondary: #4E5865;
+
+  --accent: #0F5CE6;
+  --accent-hover: #0B48B8;
+  --accent-tint: #EEF4FF;
+
+  /* Authentic Prepress Overlay Colors */
+  --line-bleed: #D92D20;
+  --line-trim: #0891B2;
+  --line-safe: #16A34A;
+  --line-spine: #7C3AED;
+  --zone-barcode: rgba(217, 119, 6, 0.18);
+  --zone-barcode-border: #B45309;
+
+  /* Semantic Status (Flat Surfaces) */
+  --status-pass-bg: #ECFDF3;
+  --status-pass-ink: #15803D;
+  --status-warn-bg: #FFFBEB;
+  --status-warn-ink: #B45309;
+  --status-fail-bg: #FEF2F2;
+  --status-fail-ink: #B91C1C;
+
+  /* Strict 2-Font Stack & 3-Step Body Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-h1: 32px;
+  --text-h2: 20px;
+  --text-body: 14px;
+  --text-sm: 12.5px;
+
+  /* Zero-Skeuomorphism Geometry */
+  --radius: 2px;
+  --ease-flat: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}

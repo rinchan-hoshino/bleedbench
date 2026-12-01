@@ -1,0 +1,18 @@
+---
+import WorkbenchPage from '../../../components/WorkbenchPage.astro';
+import { INGRAMSPARK_PRESETS, type PresetConfig } from '../../../data/presets';
+
+export function getStaticPaths() {
+  return INGRAMSPARK_PRESETS.map((preset) => ({
+    params: { slug: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: PresetConfig;
+}
+
+const { preset } = Astro.props;
+---
+<WorkbenchPage preset={preset} />

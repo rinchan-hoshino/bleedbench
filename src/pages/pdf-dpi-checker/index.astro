@@ -1,0 +1,6 @@
+---
+import WorkbenchPage from '../../components/WorkbenchPage.astro';
+import { getPresetById } from '../../data/presets';
+const preset = getPresetById('pdf-dpi-checker');
+---
+<WorkbenchPage preset={preset} />

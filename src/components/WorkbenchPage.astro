@@ -1,0 +1,465 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  INGRAMSPARK_PRESETS,
+  KDP_PRESETS,
+  PRINT_PRESETS,
+  SITE_ORIGIN,
+  withBase,
+  type PresetConfig,
+} from '../data/presets';
+import {
+  BINDING_LABELS,
+  PAPER_STOCK_LABELS,
+  buildPageCountTable,
+  computeLayout,
+  formatDim,
+  formatPair,
+} from '../lib/specs';
+
+interface Props {
+  preset: PresetConfig;
+}
+
+const { preset } = Astro.props;
+const initialLayout = computeLayout({
+  mode: preset.mode,
+  binding: preset.binding,
+  trimWidthIn: preset.trimWidthIn,
+  trimHeightIn: preset.trimHeightIn,
+  pageCount: preset.pageCount,
+  paperStock: preset.paperStock,
+  bleedIn: preset.bleedIn,
+  safeMarginIn: preset.safeMarginIn,
+});
+
+const isBook = preset.mode === 'book-cover';
+const pageRows = isBook
+  ? buildPageCountTable(preset.binding, preset.trimWidthIn, preset.trimHeightIn)
+  : [];
+
+const canonicalUrl = `${SITE_ORIGIN}${withBase(preset.route)}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `BleedBench — ${preset.shortLabel}`,
+    url: canonicalUrl,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any (Browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: preset.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: preset.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+<BaseLayout
+  title={preset.title}
+  description={preset.description}
+  canonicalPath={preset.route}
+  jsonLd={jsonLd}
+>
+  <section class="page-head">
+    <div class="container">
+      <h1>{preset.h1}</h1>
+      <p class="page-subtitle">{preset.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="workbench-section">
+    <div class="container">
+      <div class="workbench-grid">
+        <!-- Left Specification & File Panel -->
+        <aside class="panel" aria-label="Print specification and file controls">
+          <div class="panel-block">
+            <h2 class="panel-title">Inspect local file</h2>
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose or drop a local PDF or image file">
+              <p class="dropzone-title">Drop PDF, PNG, JPG, or WebP</p>
+              <p class="dropzone-meta">Processed locally in your browser. Zero files uploaded.</p>
+              <input type="file" id="fileInput" class="sr-only" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp" />
+            </div>
+            <div class="sample-row">
+              <button type="button" id="loadSampleBtn" class="btn-primary sample-link">
+                Load defective sample PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2 class="panel-title">Print specification</h2>
+            <div class="segmented" role="group" aria-label="Print mode">
+              <button type="button" id="modeBookBtn" aria-pressed={isBook ? 'true' : 'false'}>
+                Book cover spread
+              </button>
+              <button type="button" id="modeFlatBtn" aria-pressed={!isBook ? 'true' : 'false'}>
+                Flat print
+              </button>
+            </div>
+
+            <div class="field" id="bindingWrap">
+              <label for="bindingSelect">Binding &amp; press profile</label>
+              <select id="bindingSelect">
+                <option value="kdp-paperback" selected={preset.binding === 'kdp-paperback'}>
+                  {BINDING_LABELS['kdp-paperback']}
+                </option>
+                <option value="kdp-hardcover" selected={preset.binding === 'kdp-hardcover'}>
+                  {BINDING_LABELS['kdp-hardcover']}
+                </option>
+                <option value="ingramspark-paperback" selected={preset.binding === 'ingramspark-paperback'}>
+                  {BINDING_LABELS['ingramspark-paperback']}
+                </option>
+                <option value="ingramspark-hardcover" selected={preset.binding === 'ingramspark-hardcover'}>
+                  {BINDING_LABELS['ingramspark-hardcover']}
+                </option>
+              </select>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="trimWInput" id="trimWLabel">Trim width ({preset.defaultUnit})</label>
+                <input type="number" id="trimWInput" step="0.01" min="0.5" value={preset.trimWidthIn} />
+              </div>
+              <div class="field">
+                <label for="trimHInput" id="trimHLabel">Trim height ({preset.defaultUnit})</label>
+                <input type="number" id="trimHInput" step="0.01" min="0.5" value={preset.trimHeightIn} />
+              </div>
+            </div>
+
+            <div id="bookFields">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="pageCountInput">Interior pages</label>
+                  <input type="number" id="pageCountInput" step="2" min="24" max="828" value={preset.pageCount} />
+                </div>
+                <div class="field">
+                  <label for="bleedInput" id="bleedLabel">Bleed / wrap ({preset.defaultUnit})</label>
+                  <input type="number" id="bleedInput" step="0.005" min="0" value={preset.bleedIn} />
+                </div>
+              </div>
+              <div class="field">
+                <label for="paperStockSelect">Paper stock</label>
+                <select id="paperStockSelect">
+                  <option value="white" selected={preset.paperStock === 'white'}>{PAPER_STOCK_LABELS.white}</option>
+                  <option value="cream" selected={preset.paperStock === 'cream'}>{PAPER_STOCK_LABELS.cream}</option>
+                  <option value="standard-color" selected={preset.paperStock === 'standard-color'}>{PAPER_STOCK_LABELS['standard-color']}</option>
+                  <option value="premium-color" selected={preset.paperStock === 'premium-color'}>{PAPER_STOCK_LABELS['premium-color']}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Display units</label>
+              <div class="segmented" role="group" aria-label="Unit system">
+                <button type="button" id="unitInBtn" aria-pressed={preset.defaultUnit === 'in' ? 'true' : 'false'}>
+                  Inches (in)
+                </button>
+                <button type="button" id="unitMmBtn" aria-pressed={preset.defaultUnit === 'mm' ? 'true' : 'false'}>
+                  Millimeters (mm)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <h2 class="panel-title">Target dimensions</h2>
+            <dl class="spec-readout">
+              <dt>Full page (with bleed)</dt>
+              <dd id="readoutFull">{formatPair(initialLayout.totalWidthIn, initialLayout.totalHeightIn, preset.defaultUnit)}</dd>
+              <dt>Trim size</dt>
+              <dd id="readoutTrim">{formatPair(initialLayout.trimWidthIn, initialLayout.trimHeightIn, preset.defaultUnit)}</dd>
+              <dt id="readoutSpineRow">Spine width</dt>
+              <dd id="readoutSpine">{formatDim(initialLayout.spineWidthIn, preset.defaultUnit)}</dd>
+              <dt>Outer bleed / wrap</dt>
+              <dd id="readoutBleed">{formatDim(initialLayout.bleedIn, preset.defaultUnit)}</dd>
+            </dl>
+          </div>
+
+          <div class="panel-block">
+            <h2 class="panel-title">Blank guide template</h2>
+            <div class="action-stack">
+              <button type="button" id="dlTemplatePdfBtn" class="btn-secondary">
+                Download vector PDF guide
+              </button>
+              <button type="button" id="dlTemplatePngBtn" class="btn-secondary">
+                Download 300 DPI PNG guide
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right D50 Lightbox Stage & Preflight Report -->
+        <div class="panel stage-panel">
+          <div class="stage-toolbar">
+            <div class="layer-toggles" aria-label="Guide overlays">
+              <label class="layer-check">
+                <input type="checkbox" id="layerBleed" checked />
+                <span class="swatch swatch-bleed"></span>
+                Bleed line
+              </label>
+              <label class="layer-check">
+                <input type="checkbox" id="layerTrim" checked />
+                <span class="swatch swatch-trim"></span>
+                Trim line
+              </label>
+              <label class="layer-check">
+                <input type="checkbox" id="layerSafe" checked />
+                <span class="swatch swatch-safe"></span>
+                Safe margin
+              </label>
+              <label class="layer-check">
+                <input type="checkbox" id="layerSpine" checked />
+                <span class="swatch swatch-spine"></span>
+                Spine &amp; hinge
+              </label>
+              <label class="layer-check">
+                <input type="checkbox" id="layerBarcode" checked />
+                <span class="swatch swatch-barcode"></span>
+                KDP barcode
+              </label>
+              <label class="layer-check">
+                <input type="checkbox" id="layerLowDpi" checked />
+                <span class="swatch swatch-dpi"></span>
+                Low-DPI radar
+              </label>
+            </div>
+
+            <div class="stage-controls">
+              <div class="page-pager hidden" id="pagePager">
+                <button type="button" id="prevPageBtn" class="btn-secondary" aria-label="Previous page">Prev</button>
+                <span id="pageIndicator">Page 1 / 1</span>
+                <button type="button" id="nextPageBtn" class="btn-secondary" aria-label="Next page">Next</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Canvas zoom">
+                <button type="button" id="zoomFitBtn" aria-pressed="true">Fit</button>
+                <button type="button" id="zoom100Btn" aria-pressed="false">100%</button>
+                <button type="button" id="zoom200Btn" aria-pressed="false">200%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-viewport" id="stageViewport">
+            <div class="stage-canvas-wrap">
+              <canvas id="artCanvas"></canvas>
+              <canvas id="overlayCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="stage-statusbar">
+            <span id="stageFileLabel">Blank template preview ({preset.shortLabel})</span>
+            <span class="coord-readout" id="coordReadout">Hover canvas for trim-relative coordinates</span>
+          </div>
+
+          <!-- Preflight Report & One-Click Fixers (Revealed when a file or sample is loaded) -->
+          <div class="report-bar hidden" id="reportBar">
+            <div class="report-header">
+              <h2>Preflight diagnostics</h2>
+              <span class="status-badge status-pass" id="overallBadge">Ready</span>
+            </div>
+
+            <div class="checks-grid">
+              <div class="check-item">
+                <div class="check-top">
+                  <h3>Page geometry &amp; PDF boxes</h3>
+                  <span class="status-badge status-pass" id="checkGeomBadge">Pass</span>
+                </div>
+                <p class="check-body" id="checkGeomBody"></p>
+              </div>
+
+              <div class="check-item">
+                <div class="check-top">
+                  <h3>Bleed edge white-sliver scan</h3>
+                  <span class="status-badge status-pass" id="checkSliverBadge">Pass</span>
+                </div>
+                <p class="check-body" id="checkSliverBody"></p>
+              </div>
+
+              <div class="check-item">
+                <div class="check-top">
+                  <h3>CTM effective image DPI</h3>
+                  <span class="status-badge status-pass" id="checkDpiBadge">Pass</span>
+                </div>
+                <p class="check-body" id="checkDpiBody"></p>
+              </div>
+
+              <div class="check-item">
+                <div class="check-top">
+                  <h3>Fonts &amp; color space</h3>
+                  <span class="status-badge status-pass" id="checkFontBadge">Pass</span>
+                </div>
+                <p class="check-body" id="checkFontBody"></p>
+              </div>
+            </div>
+
+            <div class="dpi-table-wrap hidden" id="dpiTableWrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Image object</th>
+                    <th class="num">Native pixels</th>
+                    <th class="num">Placed print size</th>
+                    <th class="num">Effective DPI</th>
+                  </tr>
+                </thead>
+                <tbody id="dpiTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="fix-toolbar">
+              <button type="button" id="fixMirrorBtn" class="btn-primary">
+                Mirror-extend bleed &amp; download PDF
+              </button>
+              <button type="button" id="fixBoxesBtn" class="btn-secondary">
+                Inject TrimBox &amp; BleedBox (lossless)
+              </button>
+              <span class="fix-status" id="fixStatus"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Below-the-fold Dimension Reference Table & Export Troubleshooting -->
+  <section class="ref-section">
+    <div class="container">
+      <div class="ref-two-col">
+        <div>
+          <h2>{isBook ? `${preset.shortLabel} spine & full-cover table` : `${preset.shortLabel} 300 DPI pixel reference`}</h2>
+          {isBook ? (
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num">Pages</th>
+                  <th class="num">White spine</th>
+                  <th class="num">White full W</th>
+                  <th class="num">Cream spine</th>
+                  <th class="num">Cream full W</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pageRows.map((row) => (
+                  <tr>
+                    <td class="num">{row.pages}</td>
+                    <td class="num">{row.whiteSpineIn.toFixed(3)}"</td>
+                    <td class="num">{row.whiteTotalWIn.toFixed(3)}"</td>
+                    <td class="num">{row.creamSpineIn.toFixed(3)}"</td>
+                    <td class="num">{row.creamTotalWIn.toFixed(3)}"</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Specification</th>
+                  <th class="num">Inches</th>
+                  <th class="num">Millimeters</th>
+                  <th class="num">300 DPI pixels</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Trim size</td>
+                  <td class="num">{initialLayout.trimWidthIn.toFixed(3)} × {initialLayout.trimHeightIn.toFixed(3)} in</td>
+                  <td class="num">{(initialLayout.trimWidthIn * 25.4).toFixed(1)} × {(initialLayout.trimHeightIn * 25.4).toFixed(1)} mm</td>
+                  <td class="num">{Math.round(initialLayout.trimWidthIn * 300)} × {Math.round(initialLayout.trimHeightIn * 300)} px</td>
+                </tr>
+                <tr>
+                  <td>Full bleed size</td>
+                  <td class="num">{initialLayout.totalWidthIn.toFixed(3)} × {initialLayout.totalHeightIn.toFixed(3)} in</td>
+                  <td class="num">{(initialLayout.totalWidthIn * 25.4).toFixed(1)} × {(initialLayout.totalHeightIn * 25.4).toFixed(1)} mm</td>
+                  <td class="num">{Math.round(initialLayout.totalWidthIn * 300)} × {Math.round(initialLayout.totalHeightIn * 300)} px</td>
+                </tr>
+                <tr>
+                  <td>Bleed per edge</td>
+                  <td class="num">{initialLayout.bleedIn.toFixed(3)} in</td>
+                  <td class="num">{(initialLayout.bleedIn * 25.4).toFixed(2)} mm</td>
+                  <td class="num">{Math.round(initialLayout.bleedIn * 300)} px</td>
+                </tr>
+              </tbody>
+            </table>
+          )}
+        </div>
+
+        <div>
+          <h2>Canva &amp; InDesign export checklist</h2>
+          <p>{preset.exportTip}</p>
+          <p>
+            When exporting from Adobe InDesign or Affinity Publisher, check <strong>Include Bleed</strong> and avoid downsampling color images below 300 DPI. When exporting from Canva, download as <strong>PDF Print</strong> with flattened artwork, then drop the file above to verify outer bleed pixels and effective DPI before uploading to your printer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="ref-section">
+    <div class="container">
+      <h2>Common prepress questions</h2>
+      <div class="faq-list">
+        {preset.faqs.map((item) => (
+          <div class="faq-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Preset Directory (Balanced even grids, no orphan last row) -->
+  <section class="ref-section">
+    <div class="container">
+      <h2>Amazon KDP cover size presets</h2>
+      <ul class="directory-grid">
+        {KDP_PRESETS.map((p) => (
+          <li><a href={withBase(p.route)}>{p.shortLabel}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ref-section">
+    <div class="container">
+      <div class="ref-two-col">
+        <div>
+          <h2>IngramSpark cover presets</h2>
+          <ul class="directory-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            {INGRAMSPARK_PRESETS.map((p) => (
+              <li><a href={withBase(p.route)}>{p.shortLabel}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>Commercial print &amp; POD presets</h2>
+          <ul class="directory-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            {PRINT_PRESETS.map((p) => (
+              <li><a href={withBase(p.route)}>{p.shortLabel}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="presetPayload" set:html={JSON.stringify(preset)} />
+  <script>
+    import { initWorkbench } from '../lib/workbench-client';
+    const el = document.getElementById('presetPayload');
+    if (el && el.textContent) {
+      initWorkbench(JSON.parse(el.textContent));
+    }
+  </script>
+</BaseLayout>
