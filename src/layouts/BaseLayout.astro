@@ -15,6 +15,7 @@ const canonicalUrl = `${SITE_ORIGIN}${fullPath}`;
 const currentPath = Astro.url.pathname;
 const homeHref = withBase('/');
 const faviconHref = withBase('/favicon.svg');
+const faviconIcoHref = withBase('/favicon.ico');
 const sitemapHref = withBase('/sitemap.xml');
 const ogImageUrl = `${SITE_ORIGIN}${withBase('/og-card.png')}`;
 ---
@@ -49,6 +50,7 @@ const ogImageUrl = `${SITE_ORIGIN}${withBase('/og-card.png')}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="theme-color" content="#F6F7F8" />
+    <link rel="icon" href={faviconIcoHref} sizes="any" />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     {jsonLd.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -58,10 +60,15 @@ const ogImageUrl = `${SITE_ORIGIN}${withBase('/og-card.png')}`;
     <header class="site-header">
       <div class="container header-inner">
         <a href={homeHref} class="brand-wordmark" aria-label="BleedBench home">
-          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" stroke="#D92D20" stroke-width="1.75" />
-            <rect x="5" y="5" width="14" height="14" stroke="#0891B2" stroke-width="1.5" />
-            <line x1="12" y1="2" x2="12" y2="22" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="2 2" />
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M 10 10 L 68 10 L 68 26 L 90 26 L 90 90 Q 52 78 10 90 Q 22 52 10 10 Z" fill="#DC2626" />
+            <g fill="#FFFFFF">
+              <rect x="36" y="32" width="4" height="4" /><rect x="32" y="36" width="4" height="4" /><rect x="36" y="36" width="4" height="4" />
+              <rect x="60" y="32" width="4" height="4" /><rect x="60" y="36" width="4" height="4" /><rect x="64" y="36" width="4" height="4" />
+              <rect x="44" y="44" width="4" height="4" /><rect x="52" y="44" width="4" height="4" /><rect x="48" y="48" width="4" height="4" /><rect x="44" y="52" width="4" height="4" /><rect x="52" y="52" width="4" height="4" />
+              <rect x="32" y="60" width="4" height="4" /><rect x="36" y="60" width="4" height="4" /><rect x="36" y="64" width="4" height="4" />
+              <rect x="60" y="60" width="4" height="4" /><rect x="64" y="60" width="4" height="4" /><rect x="60" y="64" width="4" height="4" />
+            </g>
           </svg>
           <span>BleedBench</span>
         </a>
