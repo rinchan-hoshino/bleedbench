@@ -2,7 +2,7 @@
 
 Local browser prepress workbench for Amazon KDP covers, IngramSpark wraps, and commercial print files. Inspect bleed margins, spine width, white edge slivers, and true CTM effective image DPI with zero file uploads.
 
-Live site: https://rinchan-hoshino.github.io/bleedbench/
+Live site: https://bleedbench.pages.dev/
 
 ## Capabilities
 

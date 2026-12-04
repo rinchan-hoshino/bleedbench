@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://rinchan-hoshino.github.io',
-  base: '/bleedbench',
+  site: 'https://bleedbench.pages.dev',
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,

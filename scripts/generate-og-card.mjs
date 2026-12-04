@@ -163,14 +163,19 @@ const html = `<!doctype html>
 <body>
   <div class="top">
     <div class="brand">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <rect x="2" y="2" width="20" height="20" stroke="#D92D20" stroke-width="2" />
-        <rect x="5" y="5" width="14" height="14" stroke="#0891B2" stroke-width="1.6" />
-        <line x1="12" y1="2" x2="12" y2="22" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="2 2" />
+      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M 10 10 L 68 10 L 68 26 L 90 26 L 90 90 Q 52 78 10 90 Q 22 52 10 10 Z" fill="#DC2626" />
+        <g fill="#FFFFFF">
+          <rect x="36" y="32" width="4" height="4" /><rect x="32" y="36" width="4" height="4" /><rect x="36" y="36" width="4" height="4" />
+          <rect x="60" y="32" width="4" height="4" /><rect x="60" y="36" width="4" height="4" /><rect x="64" y="36" width="4" height="4" />
+          <rect x="44" y="44" width="4" height="4" /><rect x="52" y="44" width="4" height="4" /><rect x="48" y="48" width="4" height="4" /><rect x="44" y="52" width="4" height="4" /><rect x="52" y="52" width="4" height="4" />
+          <rect x="32" y="60" width="4" height="4" /><rect x="36" y="60" width="4" height="4" /><rect x="36" y="64" width="4" height="4" />
+          <rect x="60" y="60" width="4" height="4" /><rect x="64" y="60" width="4" height="4" /><rect x="60" y="64" width="4" height="4" />
+        </g>
       </svg>
       <span>BleedBench</span>
     </div>
-    <span class="url">rinchan-hoshino.github.io/bleedbench</span>
+    <span class="url">bleedbench.pages.dev</span>
   </div>
 
   <div class="main">

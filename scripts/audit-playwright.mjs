@@ -4,7 +4,7 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
-const BASE_PATH = '/bleedbench';
+const BASE_PATH = '';
 const OUT_DIR = '/tmp/bleedbench-audit';
 
 fs.mkdirSync(OUT_DIR, { recursive: true });

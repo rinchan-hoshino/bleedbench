@@ -1,7 +1,7 @@
 import type { BindingType, PaperStock, PrintMode, UnitSystem } from '../lib/specs';
 
-export const SITE_ORIGIN = 'https://rinchan-hoshino.github.io';
-export const BASE_PATH = '/bleedbench';
+export const SITE_ORIGIN = 'https://bleedbench.pages.dev';
+export const BASE_PATH = '';
 
 export function withBase(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
